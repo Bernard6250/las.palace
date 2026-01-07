@@ -1,33 +1,46 @@
-M&A Suites Hotel - Application de gestion d'hôtel (PHP)
-=====================================================
+# LAS PALACE - Site Web
 
-Caractéristiques principales
-- Authentification par rôles : Administrateur, Superviseur, Caissier.
-- Gestion clients : création, édition, suppression, listing.
-- Réservations par catégorie : disponibilité par catégorie, statut (En attente, Confirmé, Annulé, Consommée), paiements multi-versements, montant payé/restant, modification des réservations.
-- Locations (séjours) : affectation de chambre disponible, calcul des montants, modification de séjour, statut (En cours, Achevé).
-- Arrivées du jour : visualisation des réservations du jour, affectation de chambre et création de séjour lié.
-- Chambres : listing avec catégorie, prix, statut (Libre, Occupé, Maintenance), création/édition/suppression.
-- Catégories : gestion des tarifs par catégorie (création/édition/suppression).
-- Utilisateurs : création/édition, activation/désactivation, rôles.
-- Paiements : page globale avec filtre par client, affichage des paiements, ajout depuis les réservations.
-- Paramètres hôtel : nom, adresse, contact, TVA, logo, devise (F CFA), persistants et modifiables.
-- Tableau de bord : métriques (CA jour, réservations actives, clients, chambres dispo), top chambres, graph revenus fictif.
+## Description
 
-Structure (principaux répertoires)
-- public/index.php : front controller.
-- app/Core : App, Config, Router, Request, Controller, View, Database.
-- app/Controllers : Auth, Dashboard, Reservations, Stays, Arrivals, Customers, Rooms, Categories, Users, Payments, Settings.
-- app/Models : User, Customer, RoomCategory, Room, Reservation, Stay, Payment (+ BaseModel).
-- app/Services : AuthService, AvailabilityService, PricingService.
-- app/Views : pages + layouts/main.php.
-- routes/web.php : définitions des routes.
-- database/migrations : 20251212_000001_init.sql, 20251212_000002_alter_tables.sql.
+LAS PALACE est un site web moderne et élégant présentant un bar, restaurant et espace VIP premium situé au Bénin. Le site offre une expérience utilisateur immersive avec un design sophistiqué, des animations fluides et une navigation intuitive.
 
-Points de configuration
-- config/app.php : nom de l'hôtel, timezone, devise (F CFA).
-- config/database.php ou .env : DSN, utilisateur, mot de passe.
+## Fonctionnalités
 
-Commandes utiles
-- Lancer le serveur local : C:\xampp\php\php.exe -S localhost:8000 -t public
-- Migrations : importer les fichiers SQL dans la base `hotelsoft`.
+- **Design Responsive** : Adapté à tous les appareils (desktop, tablette, mobile)
+- **Navigation Fluide** : Menu fixe avec scroll smooth et animations
+- **Sections Principales** :
+  - Accueil avec hero banner impressionnant
+  - À propos : Présentation de l'établissement
+  - Services : Bar Premium, Restaurant Gastronomique, Espace VIP
+  - Galerie : Images des différents espaces
+  - Contact : Informations de contact et liens WhatsApp
+- **Animations** : Effets de survol, fade-in au scroll, transitions élégantes
+- **Thème Sombre** : Palette de couleurs dorée et noire pour une ambiance luxueuse
+
+## Technologies Utilisées
+
+- **HTML5** : Structure sémantique
+- **CSS3** : Styles modernes avec variables CSS, flexbox, grid, animations
+- **JavaScript** : Interactions dynamiques (menu mobile, scroll effects, animations)
+
+## Comment Utiliser
+
+1. Téléchargez le fichier `las-palace-website.html`
+2. Ouvrez-le dans votre navigateur web préféré
+3. Naviguez à travers les différentes sections via le menu
+
+## Structure du Projet
+
+```
+las-palace-website.html  # Fichier principal contenant tout le site
+```
+
+## Contact
+
+Pour plus d'informations sur LAS PALACE :
+- Téléphone : +229 01 66 40 15 00
+- WhatsApp : [Contacter sur WhatsApp](https://wa.me/22901664015)
+
+## Licence
+
+© 2026 LAS PALACE – Tous droits réservés
