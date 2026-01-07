@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LAS PALACE - Bar, Restaurant et Espace VIP premium au Bénin. Découvrez une expérience gastronomique et de divertissement haut de gamme.">
+    <title>LAS PALACE - Bar • Resto • VIP</title>
+    
+    <style>
+        /* ========================================
+           VARIABLES & RESET
+        ======================================== */
+        :root {
+            --primary-gold: #D4AF37;
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-gold: #F4E4C1;
+            --text-light: #ffffff;
+            --text-gray: #b8b8b8;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========================================
+           HEADER & NAVIGATION
+        ======================================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Menu mobile */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary-gold);
+            transition: var(--transition);
+        }
+
+        /* ========================================
+           HERO SECTION
+        ======================================== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                        url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+            letter-spacing: 8px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+            margin-bottom: 2.5rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-button:hover {
+            background: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        /* ========================================
+           SECTIONS GÉNÉRALES
+        ======================================== */
+        section {
+            padding: 5rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: var(--primary-gold);
+            margin: 1rem auto;
+        }
+
+        /* ========================================
+           À PROPOS
+        ======================================== */
+        .about {
+            background: var(--secondary-dark);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========================================
+           SERVICES
+        ======================================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: var(--secondary-dark);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-image {
+            transform: scale(1.1);
+        }
+
+        .service-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .service-info h3 {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .service-info p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* ========================================
+           GALERIE
+        ======================================== */
+        .gallery {
+            background: var(--secondary-dark);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            height: 350px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(212, 175, 55, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: var(--primary-dark);
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ========================================
+           CONTACT
+        ======================================== */
+        .contact-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-intro {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.2rem 2.5rem;
+            background: var(--secondary-dark);
+            color: var(--primary-gold);
+            text-decoration: none;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            border: 2px solid var(--primary-gold);
+        }
+
+        .phone-link:hover {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.5rem 3rem;
+            background: #25D366;
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-button:hover {
+            background: #20BA5A;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+        footer {
+            background: #0f0f0f;
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 2px solid var(--primary-gold);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--primary-gold);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .footer-tagline {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-copyright {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* ========================================
+           ANIMATIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* ========================================
+           RESPONSIVE
+        ======================================== */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                flex-direction: column;
+                background: rgba(26, 26, 26, 0.98);
+                width: 70%;
+                height: calc(100vh - 80px);
+                padding: 3rem 2rem;
+                gap: 2rem;
+                transition: var(--transition);
+                border-left: 2px solid var(--primary-gold);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                letter-spacing: 4px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+                letter-spacing: 2px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .phone-link {
+                font-size: 1.1rem;
+                padding: 1rem 1.5rem;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================
+         HEADER
+    ======================================== -->
+    <header id="header">
+        <nav>
+            <div class="logo">LAS PALACE</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================
+         HERO SECTION
+    ======================================== -->
+    <section id="accueil" class="hero">
+        <div class="hero-content">
+            <h1>LAS PALACE</h1>
+            <p class="hero-subtitle">Bar • Resto • VIP</p>
+            <a href="#contact" class="cta-button">Nous Contacter</a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         À PROPOS
+    ======================================== -->
+    <section id="apropos" class="about fade-in">
+        <h2 class="section-title">À Propos</h2>
+        <div class="about-content">
+            <p>
+                Bienvenue au <strong>LAS PALACE</strong>, l'adresse incontournable de l'élégance et du raffinement au Bénin. 
+                Nous offrons une expérience gastronomique et de divertissement haut de gamme dans un cadre sophistiqué et moderne.
+            </p>
+            <p>
+                Notre établissement combine l'excellence culinaire d'un restaurant premium, l'ambiance chaleureuse d'un bar tendance, 
+                et l'exclusivité d'espaces VIP privatifs. Chaque détail est pensé pour vous garantir des moments inoubliables.
+            </p>
+            <p>
+                Que ce soit pour un dîner d'affaires, une soirée entre amis, ou une célébration privée, 
+                <strong>LAS PALACE</strong> est votre destination de choix pour une expérience exceptionnelle.
+            </p>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SERVICES
+    ======================================== -->
+    <section id="services" class="services fade-in">
+        <h2 class="section-title">Nos Services</h2>
+        <div class="services-grid">
+            
+            <!-- Service 1: Bar -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?w=600&q=80" 
+                     alt="Bar moderne LAS PALACE" 
+                     class="service-image">
+                <div class="service-info">
+                    <h3>Bar Premium</h3>
+                    <p>
+                        Découvrez notre sélection exclusive de cocktails signature, spiritueux rares et vins d'exception. 
+                        Notre bar offre une atmosphère moderne et élégante, idéale pour des moments de détente raffinés.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 2: Restaurant -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" 
+                     alt="Restaurant élégant LAS PALACE" 
+                     class="service-image">
+                <div class="service-info">
+                    <h3>Restaurant Gastronomique</h3>
+                    <p>
+                        Savourez une cuisine créative et raffinée préparée par nos chefs talentueux. 
+                        Notre carte propose des mets exquis alliant traditions locales et influences internationales.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Service 3: VIP -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1618945524163-32451704641c?w=600&q=80" 
+                     alt="Espace VIP lounge LAS PALACE" 
+                     class="service-image">
+                <div class="service-info">
+                    <h3>Espace VIP</h3>
+                    <p>
+                        Profitez de nos espaces privatifs luxueux pour vos événements exclusifs. 
+                        Service personnalisé, intimité garantie et confort absolu pour une expérience unique et mémorable.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================
+         GALERIE
+    ======================================== -->
+    <section id="galerie" class="gallery fade-in">
+        <h2 class="section-title">Galerie</h2>
+        <div class="gallery-grid">
+            
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80" 
+                     alt="Ambiance bar LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>Bar</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" 
+                     alt="Salle restaurant LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>Restaurant</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80" 
+                     alt="Lounge VIP LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>VIP Lounge</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?w=600&q=80" 
+                     alt="Cocktails bar LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>Cocktails</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=600&q=80" 
+                     alt="Gastronomie LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>Gastronomie</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1574526209657-281a26f0f440?w=600&q=80" 
+                     alt="Ambiance VIP LAS PALACE">
+                <div class="gallery-overlay">
+                    <span>Ambiance VIP</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ========================================
+         CONTACT
+    ======================================== -->
+    <section id="contact" class="contact fade-in">
+        <h2 class="section-title">Contactez-Nous</h2>
+        <div class="contact-content">
+            <p class="contact-intro">
+                Réservez votre table ou votre espace VIP dès maintenant. Notre équipe est à votre disposition 
+                pour répondre à toutes vos demandes et organiser des événements sur mesure.
+            </p>
+            
+            <div class="contact-info">
+                <a href="tel:+22901664015" class="phone-link">
+                    📞 +229 01 66 40 15 00
+                </a>
+                <a href="tel:+22901922774" class="phone-link">
+                    📞 +229 01 92 27 74 93
+                </a>
+                <a href="tel:+22901690602" class="phone-link">
+                    📞 +229 01 69 06 02 84
+                </a>
+            </div>
+
+            <a href="https://wa.me/22901664015" target="_blank" class="whatsapp-button">
+                💬 Contactez-nous sur WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- ========================================
+         FOOTER
+    ======================================== -->
+    <footer>
+        <div class="footer-logo">LAS PALACE</div>
+        <div class="footer-tagline">Bar • Resto • VIP</div>
+        <p class="footer-copyright">© 2026 LAS PALACE – Tous droits réservés</p>
+    </footer>
+
+    <!-- ========================================
+         JAVASCRIPT
+    ======================================== -->
+    <script>
+        // ===================================
+        // Menu mobile toggle
+        // ===================================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const links = document.querySelectorAll('.nav-links a');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Fermer le menu au clic sur un lien
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===================================
+        // Header scroll effect
+        // ===================================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ===================================
+        // Intersection Observer pour animations
+        // ===================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observer toutes les sections avec la classe fade-in
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ===================================
+        // Smooth scroll pour navigation
+        // ===================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===================================
+        // Animation des cartes de services au survol
+        // ===================================
+        const serviceCards = document.querySelectorAll('.service-card');
+        serviceCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // ===================================
+        // Console log (branding)
+        // ===================================
+        console.log('%c🏆 LAS PALACE - Bar • Resto • VIP', 
+                    'font-size: 20px; font-weight: bold; color: #D4AF37;');
+        console.log('%cDéveloppé avec passion pour l\'excellence', 
+                    'font-size: 12px; color: #b8b8b8;');
+    </script>
+
+</body>
+</html>
